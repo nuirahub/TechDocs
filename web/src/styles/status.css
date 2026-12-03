@@ -1,0 +1,212 @@
+/* Status indicator & technical subpage */
+
+.status-page {
+  padding-top: 28px;
+  padding-bottom: 56px;
+  display: grid;
+  gap: 18px;
+}
+
+.subpage-back {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.page-head h1 {
+  font-size: 1.75rem;
+}
+
+.page-head p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  max-width: 780px;
+}
+
+.dot {
+  flex: none;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.dot.big {
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+}
+
+.dot.ok,
+.dot.live {
+  background: var(--ok);
+}
+
+.dot.replay {
+  background: var(--brand);
+}
+
+.dot.off,
+.dot.unknown {
+  background: var(--muted);
+}
+
+.dot.warn {
+  background: var(--mock);
+}
+
+.dot.down {
+  background: var(--error);
+}
+
+.status-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.status-link:hover,
+.status-link.current {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.status-link.warn {
+  border-color: var(--mock);
+  background: var(--mock-soft);
+}
+
+.status-link.down {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.status-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.status-summary > div {
+  flex: 1;
+  min-width: 220px;
+}
+
+.status-summary h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.status-summary p {
+  margin: 4px 0 0;
+}
+
+.status-summary.ok {
+  border-color: color-mix(in srgb, var(--ok) 60%, var(--border));
+}
+
+.status-summary.warn {
+  border-color: var(--mock);
+}
+
+.status-summary.down {
+  border-color: var(--error);
+}
+
+.status-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .status-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.checks,
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--bg);
+}
+
+.check .dot {
+  margin-top: 5px;
+}
+
+.check-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.legend {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.state-tag {
+  flex: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 5px;
+  padding: 2px 6px;
+  background: var(--chip);
+  color: var(--muted);
+}
+
+.state-tag.live {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.state-tag.replay {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.state-tag.warn {
+  background: var(--mock-soft);
+  color: var(--mock);
+}
+
+.state-tag.down {
+  background: var(--bad-soft);
+  color: var(--error);
+}

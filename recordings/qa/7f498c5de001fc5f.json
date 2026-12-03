@@ -1,0 +1,14 @@
+{
+  "task": "qa",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt": "Answer the question using only the facts below. Each fact starts with its id in brackets\nand lists its relations as `subject relation object`.\n- Follow relations across facts when the question needs more than one step.\n- In `cited_fact_ids`, include the fact of every entity or value your answer names.\n- If the facts do not answer the question, say so and cite nothing.\n\nQuestion: Which parts are in service kit FK-30?\n\nFacts:\n[1] part: FK-30 | FK-30 part_of C-30 (air_station_as1_manual.pdf, page 2)\n[2] product: FK-30 | FK-30 compatible_with C-30; FK-30 has_parameter Service interval; IF-30 part_of FK-30; OF-30 part_of FK-30 (service_kit_fk30_scan.pdf, page 1)\n[3] parameter: Service interval = 4000 h | FK-30 has_parameter Service interval (service_kit_fk30_scan.pdf, page 1)\n[4] part: C-30 | C-30 part_of AS-1; FK-30 part_of C-30 (air_station_as1_manual.pdf, page 1)\n[5] product: C-30 | FK-30 compatible_with C-30 (service_kit_fk30_scan.pdf, page 1)\n[6] part: IF-30 | IF-30 part_of FK-30 (service_kit_fk30_scan.pdf, page 1)\n[7] part: OF-30 | OF-30 part_of FK-30 (service_kit_fk30_scan.pdf, page 1)\n",
+  "response": {
+    "answer": "The parts in service kit FK-30 are IF-30 and OF-30.",
+    "cited_fact_ids": [
+      2,
+      6,
+      7
+    ]
+  }
+}

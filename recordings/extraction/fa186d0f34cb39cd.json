@@ -1,0 +1,153 @@
+{
+  "task": "extraction",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt": "You extract a knowledge graph from a technical document.\n\nReturn JSON that matches the schema. Rules:\n- Entity types: product, part, parameter, standard, organisation, other.\n- Relation types: compatible_with, part_of, has_parameter, requires, complies_with, replaces, other.\n- Copy `name` and `value` exactly as written in the document, so they can be located on the page.\n- For products and parts that have a model or part code, use the code as `name`\n  (e.g. \"P-200\", not \"Centrifugal pump P-200\").\n- For a parameter, `name` is its label (e.g. \"Max. flow rate\") and `value` is the value\n  with its unit (e.g. \"12 m3/h\"). Link it to its product with `has_parameter`.\n- Set `page` to the number from the [page N] marker where the entity appears.\n- Give each entity a short id (e1, e2, ...). Relations refer to these ids.\n- Extract only facts stated in the document. Do not add outside knowledge.\n\nDocument: pump_set_ps1_manual.pdf\n\n[page 1]\nLumen Service Group | Installation manual LSG-IM-PS1 rev. 2\nPump set PS-1\nComponents\nPump P-200\nMotor M-55\nDrive D7-075\nPressure sensor PT-10\nDuty point\nFlow rate 10 m³/h\nHead 40 m\nPage 1 of 3 Fictional product data for demonstration.\n\n[page 2]\nLumen Service Group | Installation manual LSG-IM-PS1 rev. 2\nPump set PS-1 (continued)\nElectrical installation\nSupply voltage 400 V\nBraking resistor (part of the set) BRK-75\nPage 2 of 3 Fictional product data for demonstration.\n\n[page 3]\nLumen Service Group | Installation manual LSG-IM-PS1 rev. 2\nPump set PS-1 (continued)\nMaintenance\nSpare seal kit for the pump SK-40B\nSee service bulletin SB-017\nStandards\nMachinery safety EN 809\nPage 3 of 3 Fictional product data for demonstration.\n",
+  "response": {
+    "entities": [
+      {
+        "id": "e1",
+        "type": "organisation",
+        "name": "Lumen Service Group",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e2",
+        "type": "product",
+        "name": "PS-1",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e3",
+        "type": "part",
+        "name": "P-200",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e4",
+        "type": "part",
+        "name": "M-55",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e5",
+        "type": "part",
+        "name": "D7-075",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e6",
+        "type": "part",
+        "name": "PT-10",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e7",
+        "type": "parameter",
+        "name": "Flow rate",
+        "value": "10 m³/h",
+        "page": 1
+      },
+      {
+        "id": "e8",
+        "type": "parameter",
+        "name": "Head",
+        "value": "40 m",
+        "page": 1
+      },
+      {
+        "id": "e9",
+        "type": "parameter",
+        "name": "Supply voltage",
+        "value": "400 V",
+        "page": 2
+      },
+      {
+        "id": "e10",
+        "type": "part",
+        "name": "BRK-75",
+        "value": null,
+        "page": 2
+      },
+      {
+        "id": "e11",
+        "type": "part",
+        "name": "SK-40B",
+        "value": null,
+        "page": 3
+      },
+      {
+        "id": "e12",
+        "type": "other",
+        "name": "SB-017",
+        "value": null,
+        "page": 3
+      },
+      {
+        "id": "e13",
+        "type": "standard",
+        "name": "EN 809",
+        "value": null,
+        "page": 3
+      }
+    ],
+    "relations": [
+      {
+        "source": "e3",
+        "type": "part_of",
+        "target": "e2"
+      },
+      {
+        "source": "e4",
+        "type": "part_of",
+        "target": "e2"
+      },
+      {
+        "source": "e5",
+        "type": "part_of",
+        "target": "e2"
+      },
+      {
+        "source": "e6",
+        "type": "part_of",
+        "target": "e2"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e7"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e8"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e9"
+      },
+      {
+        "source": "e10",
+        "type": "part_of",
+        "target": "e2"
+      },
+      {
+        "source": "e11",
+        "type": "part_of",
+        "target": "e3"
+      },
+      {
+        "source": "e2",
+        "type": "complies_with",
+        "target": "e13"
+      }
+    ]
+  }
+}

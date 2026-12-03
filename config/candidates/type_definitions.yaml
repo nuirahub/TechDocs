@@ -1,0 +1,7 @@
+# Candidate: the baseline pipeline and model, with an extraction prompt that defines each
+# entity and relation type (extraction/prompts.py, variant "definitions").
+# Compare:  python -m techdocs evaluate --candidate config/candidates/type_definitions.yaml
+extends: ../pipeline.yaml
+
+ingest:
+  extraction: { mode: real, prompt: definitions, note: "LLM + Pydantic schema, types defined in the prompt" }

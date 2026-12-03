@@ -1,0 +1,98 @@
+{
+  "task": "extraction",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt": "You extract a knowledge graph from a technical document.\n\nReturn JSON that matches the schema. Rules:\n- Entity types: product, part, parameter, standard, organisation, other.\n- Relation types: compatible_with, part_of, has_parameter, requires, complies_with, replaces, other.\n- Copy `name` and `value` exactly as written in the document, so they can be located on the page.\n- For products and parts that have a model or part code, use the code as `name`\n  (e.g. \"P-200\", not \"Centrifugal pump P-200\").\n- For a parameter, `name` is its label (e.g. \"Max. flow rate\") and `value` is the value\n  with its unit (e.g. \"12 m3/h\"). Link it to its product with `has_parameter`.\n- Set `page` to the number from the [page N] marker where the entity appears.\n- Give each entity a short id (e1, e2, ...). Relations refer to these ids.\n- Extract only facts stated in the document. Do not add outside knowledge.\n\nEntity types:\n- product: an item specified or sold under its own model code, such as a pump, motor, drive,\n  sensor or pump set. It stays a product when another document names it, for example as\n  the motor a pump requires or as a component of a set.\n- part: a component or spare ordered for a product rather than used on its own, such as an\n  impeller, bearing set, seal kit, terminal box or braking resistor.\n- parameter: a rated or measured value with its label.\n- standard: a norm the product complies with (ISO, EN or IEC number).\n- organisation: a company named in the document.\n- other: a code that is none of these, such as the number of a service bulletin.\n- The document number printed in the page header identifies the document itself and is not\n  an entity. The code in the title, the thing the document is about, is.\n\nRelation types (source -> target):\n- requires: the document says the source needs the target (\"required\", \"requires\").\n- compatible_with: the document says the two fit or work together (\"fits\", \"approved\",\n  \"tested with\", \"compatible\"), without one needing the other.\n- part_of: the source is a component of the target, built in or supplied with it. A spare\n  or replacement is compatible_with the product it fits, not part_of it.\n- replaces: the source supersedes the target (\"replaces\", \"successor of\", \"replacement\").\n- has_parameter: the source product has the target parameter.\n- complies_with: the source complies with the target standard.\n- Only link two entities when the document states how they relate. Listing them on the\n  same page is not a relation.\n\nDocument: sensor_pt10.pdf\n\n[page 1]\nFerrow Instruments | Datasheet FI-PT10-DS\nPressure transmitter PT-10\nMeasurement\nPressure range 0-10 bar\nOutput signal 4-20 mA\nAccuracy 0.5 %\nCompatibility\nTested with drive D7-075\nTested with drive D7-110\nStandards\nEMC EN 61326-1\nPage 1 of 1 Fictional product data for demonstration.\n",
+  "response": {
+    "entities": [
+      {
+        "id": "e1",
+        "type": "organisation",
+        "name": "Ferrow Instruments",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e2",
+        "type": "product",
+        "name": "PT-10",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e3",
+        "type": "parameter",
+        "name": "Pressure range",
+        "value": "0-10 bar",
+        "page": 1
+      },
+      {
+        "id": "e4",
+        "type": "parameter",
+        "name": "Output signal",
+        "value": "4-20 mA",
+        "page": 1
+      },
+      {
+        "id": "e5",
+        "type": "parameter",
+        "name": "Accuracy",
+        "value": "0.5 %",
+        "page": 1
+      },
+      {
+        "id": "e6",
+        "type": "product",
+        "name": "D7-075",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e7",
+        "type": "product",
+        "name": "D7-110",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e8",
+        "type": "standard",
+        "name": "EN 61326-1",
+        "value": null,
+        "page": 1
+      }
+    ],
+    "relations": [
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e3"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e4"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e5"
+      },
+      {
+        "source": "e2",
+        "type": "compatible_with",
+        "target": "e6"
+      },
+      {
+        "source": "e2",
+        "type": "compatible_with",
+        "target": "e7"
+      },
+      {
+        "source": "e2",
+        "type": "complies_with",
+        "target": "e8"
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "task": "extraction",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt": "You extract a knowledge graph from a technical document.\n\nReturn JSON that matches the schema. Rules:\n- Entity types: product, part, parameter, standard, organisation, other.\n- Relation types: compatible_with, part_of, has_parameter, requires, complies_with, replaces, other.\n- Copy `name` and `value` exactly as written in the document, so they can be located on the page.\n- For products and parts that have a model or part code, use the code as `name`\n  (e.g. \"P-200\", not \"Centrifugal pump P-200\").\n- For a parameter, `name` is its label (e.g. \"Max. flow rate\") and `value` is the value\n  with its unit (e.g. \"12 m3/h\"). Link it to its product with `has_parameter`.\n- Set `page` to the number from the [page N] marker where the entity appears.\n- Give each entity a short id (e1, e2, ...). Relations refer to these ids.\n- Extract only facts stated in the document. Do not add outside knowledge.\n\nDocument: bulletin_sb017.pdf\n\n[page 1]\nKestrel Pumps | Service bulletin KP-SVC-17\nService bulletin SB-017\nApplies to\nPump P-200\nSeal kit SK-40\nChange\nReplacement seal kit SK-40B\nMax. fluid temperature 80 °C\nReason new seal faces\nPage 1 of 1 Fictional product data for demonstration.\n",
+  "response": {
+    "entities": [
+      {
+        "id": "e1",
+        "type": "organisation",
+        "name": "Kestrel Pumps",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e2",
+        "type": "product",
+        "name": "P-200",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e3",
+        "type": "part",
+        "name": "SK-40",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e4",
+        "type": "part",
+        "name": "SK-40B",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e5",
+        "type": "parameter",
+        "name": "Max. fluid temperature",
+        "value": "80 °C",
+        "page": 1
+      }
+    ],
+    "relations": [
+      {
+        "source": "e3",
+        "type": "part_of",
+        "target": "e2"
+      },
+      {
+        "source": "e4",
+        "type": "replaces",
+        "target": "e3"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e5"
+      }
+    ]
+  }
+}

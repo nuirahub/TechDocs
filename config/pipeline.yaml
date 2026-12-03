@@ -1,0 +1,33 @@
+# TechDocs: pipeline configuration (the baseline for evaluation).
+#
+# Every stage has a mode:
+#   real  implemented and working in this repository
+#   mock  extension point: the stage exists in the pipeline with its contract, its behaviour
+#         is a deterministic stand-in that logs [MOCK] and never changes extracted facts
+#
+# List all stages with:  python -m techdocs stages
+
+llm:
+  provider: recorded             # recorded (replay, no key) | gemini (live)
+  model: gemini-3.1-flash-lite   # model used for the recordings in recordings/
+  recordings_dir: recordings
+
+storage:
+  path: data/techdocs.db
+
+# Stages for every ingested document. The pipeline fixes their order; this file sets
+# the mode of each one, and every stage must be listed.
+ingest:
+  ingest:            { mode: real, note: "PDF text layer (PyMuPDF)" }
+  ocr:               { mode: real, engine: rapidocr, zoom: 2.0, note: "RapidOCR + OpenVINO for scanned pages" }
+  layout:            { mode: real, line_tolerance: 0.5, note: "reading order, single column" }
+  vlm_escalation:    { mode: mock, min_confidence: 0.6, note: "selects low-confidence pages; VLM call not included" }
+  extraction:        { mode: real, note: "entities and relations, LLM + Pydantic schema" }
+  grounding:         { mode: real, min_score: 0.85, note: "fact <-> page + bbox" }
+  graph_store:       { mode: real, backend: sqlite, note: "nodes, edges, evidence" }
+
+# Stages used when answering questions.
+query:
+  search:            { mode: real, backend: fts5, top_k: 10, expand_neighbours: 20, note: "SQLite FTS5, BM25 + one-hop graph expansion" }
+  embeddings:        { mode: mock, note: "semantic re-ranking not included; BM25 only" }
+  qa:                { mode: real, note: "answers with citations; graph answer when no model answer is recorded" }

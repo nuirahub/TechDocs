@@ -1,0 +1,19 @@
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0 36px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+}

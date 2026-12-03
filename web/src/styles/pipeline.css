@@ -1,0 +1,119 @@
+/* Section 5: Visual Pipeline & Quickstart */
+
+.pipeline-tracks {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.pipeline-track {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pipeline-track-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+/* Steps in one row, joined by arrows; on a narrower screen, one column with arrows down. */
+.pipeline-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--steps, 3), minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pipeline-flow > .flow-node:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: -19px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 1020px) {
+  .pipeline-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .pipeline-flow > .flow-node:not(:last-child)::after {
+    content: "↓";
+    top: auto;
+    right: auto;
+    bottom: -19px;
+    left: 22px;
+    transform: none;
+  }
+}
+
+.flow-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.flow-node.mock {
+  border-style: dashed;
+  opacity: 0.88;
+}
+
+.flow-node-top {
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.flow-step {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.flow-title {
+  font-size: 0.9rem;
+}
+
+.flow-desc {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.mode {
+  flex: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.mode.real {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.mode.mock {
+  background: var(--mock-soft);
+  color: var(--mock);
+}

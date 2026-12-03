@@ -1,0 +1,15 @@
+{
+  "task": "qa",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt": "Answer the question using only the facts below. Each fact starts with its id in brackets\nand lists its relations as `subject relation object`.\n- Follow relations across facts when the question needs more than one step.\n- In `cited_fact_ids`, include the fact of every entity or value your answer names.\n- If the facts do not answer the question, say so and cite nothing.\n\nQuestion: What is the maximum pressure of compressor C-30?\n\nFacts:\n[1] product: C-30 | C-30 part_of AS-1; FK-30 compatible_with C-30 (air_station_as1_manual.pdf, page 1)\n[2] product: C-30 | C-30 has_parameter Free air delivery; C-30 has_parameter Max. pressure; C-30 has_parameter Motor power; C-30 has_parameter Noise level; C-30 requires DR-12; C-30 complies_with ISO 1217; C-30 replaces C-28; AE-30 part_of C-30; OS-22 part_of C-30; IF-30 compatible_with C-30 (compressor_c30.pdf, page 1)\n[3] product: C-30 | DR-12 compatible_with C-30 (dryer_dr12.pdf, page 1)\n[4] product: C-30 | FK-30 compatible_with C-30 (service_kit_fk30_scan.pdf, page 1)\n[5] product: C-30 | C-30 has_parameter Max. pressure (service_note_sn04.pdf, page 1)\n[6] parameter: Max. pressure = 10 bar | C-30 has_parameter Max. pressure (compressor_c30.pdf, page 1)\n[7] parameter: Max. pressure = 9 bar | C-30 has_parameter Max. pressure (service_note_sn04.pdf, page 1)\n[8] parameter: Pressure dew point = +3 °C | DR-12 has_parameter Pressure dew point (dryer_dr12.pdf, page 1)\n[9] product: AS-1 | AS-1 has_parameter Delivered air; AS-1 complies_with EN 1012-1; C-30 part_of AS-1; DR-12 part_of AS-1; PS-8 part_of AS-1 (air_station_as1_manual.pdf, page 1)\n[10] part: FK-30 | FK-30 compatible_with C-30 (air_station_as1_manual.pdf, page 2)\n[11] parameter: Free air delivery = 3.2 m³/min | C-30 has_parameter Free air delivery (compressor_c30.pdf, page 1)\n[12] parameter: Motor power = 22 kW | C-30 has_parameter Motor power (compressor_c30.pdf, page 1)\n[13] parameter: Noise level = 68 dB(A) | C-30 has_parameter Noise level (compressor_c30.pdf, page 1)\n[14] product: DR-12 | C-30 requires DR-12 (compressor_c30.pdf, page 1)\n[15] standard: ISO 1217 | C-30 complies_with ISO 1217 (compressor_c30.pdf, page 1)\n[16] product: C-28 | C-30 replaces C-28 (compressor_c30.pdf, page 1)\n[17] part: AE-30 | AE-30 part_of C-30 (compressor_c30.pdf, page 1)\n[18] part: OS-22 | OS-22 part_of C-30 (compressor_c30.pdf, page 1)\n[19] part: IF-30 | IF-30 compatible_with C-30 (compressor_c30.pdf, page 1)\n[20] product: DR-12 | DR-12 has_parameter Capacity; DR-12 has_parameter Pressure dew point; DR-12 has_parameter Power consumption; DR-12 compatible_with C-30; DR-12 complies_with ISO 8573-1; CD-5 part_of DR-12 (dryer_dr12.pdf, page 1)\n[21] product: FK-30 | FK-30 compatible_with C-30; FK-30 has_parameter Service interval; IF-30 part_of FK-30; OF-30 part_of FK-30 (service_kit_fk30_scan.pdf, page 1)\n",
+  "response": {
+    "answer": "The maximum pressure of compressor C-30 is 10 bar or 9 bar.",
+    "cited_fact_ids": [
+      2,
+      5,
+      6,
+      7
+    ]
+  }
+}

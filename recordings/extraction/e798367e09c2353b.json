@@ -1,0 +1,122 @@
+{
+  "task": "extraction",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt": "You extract a knowledge graph from a technical document.\n\nReturn JSON that matches the schema. Rules:\n- Entity types: product, part, parameter, standard, organisation, other.\n- Relation types: compatible_with, part_of, has_parameter, requires, complies_with, replaces, other.\n- Copy `name` and `value` exactly as written in the document, so they can be located on the page.\n- For products and parts that have a model or part code, use the code as `name`\n  (e.g. \"P-200\", not \"Centrifugal pump P-200\").\n- For a parameter, `name` is its label (e.g. \"Max. flow rate\") and `value` is the value\n  with its unit (e.g. \"12 m3/h\"). Link it to its product with `has_parameter`.\n- Set `page` to the number from the [page N] marker where the entity appears.\n- Give each entity a short id (e1, e2, ...). Relations refer to these ids.\n- Extract only facts stated in the document. Do not add outside knowledge.\n\nDocument: drive_d7_scan.pdf\n\n[page 1]\nCorvid Drives | Datasheet CD-7075-EN\nVariable-frequency drive D7-075\nRatings\nRated output 7.5 kW\nInput voltage 380-480 V\nMax. output frequency 599 Hz\nEMC category C2\nRequirements\nRequired braking resistor BRK-75\nCompatibility\nTested with motor M-55\nSuccessor of D5-075\nStandards\nEMC EN 61800-3\nPage 1 of 1 Fictional product data for demonstration.\n",
+  "response": {
+    "entities": [
+      {
+        "id": "e1",
+        "type": "organisation",
+        "name": "Corvid Drives",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e2",
+        "type": "product",
+        "name": "D7-075",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e3",
+        "type": "parameter",
+        "name": "Rated output",
+        "value": "7.5 kW",
+        "page": 1
+      },
+      {
+        "id": "e4",
+        "type": "parameter",
+        "name": "Input voltage",
+        "value": "380-480 V",
+        "page": 1
+      },
+      {
+        "id": "e5",
+        "type": "parameter",
+        "name": "Max. output frequency",
+        "value": "599 Hz",
+        "page": 1
+      },
+      {
+        "id": "e6",
+        "type": "parameter",
+        "name": "EMC category",
+        "value": "C2",
+        "page": 1
+      },
+      {
+        "id": "e7",
+        "type": "part",
+        "name": "BRK-75",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e8",
+        "type": "product",
+        "name": "M-55",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e9",
+        "type": "product",
+        "name": "D5-075",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e10",
+        "type": "standard",
+        "name": "EN 61800-3",
+        "value": null,
+        "page": 1
+      }
+    ],
+    "relations": [
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e3"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e4"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e5"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e6"
+      },
+      {
+        "source": "e2",
+        "type": "requires",
+        "target": "e7"
+      },
+      {
+        "source": "e2",
+        "type": "compatible_with",
+        "target": "e8"
+      },
+      {
+        "source": "e2",
+        "type": "replaces",
+        "target": "e9"
+      },
+      {
+        "source": "e2",
+        "type": "complies_with",
+        "target": "e10"
+      }
+    ]
+  }
+}

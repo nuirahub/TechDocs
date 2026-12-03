@@ -1,0 +1,17 @@
+{
+  "task": "qa",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt": "Answer the question using only the facts below. Each fact starts with its id in brackets\nand lists its relations as `subject relation object`.\n- Follow relations across facts when the question needs more than one step.\n- In `cited_fact_ids`, include the fact of every entity or value your answer names.\n- If the facts do not answer the question, say so and cite nothing.\n\nQuestion: Which components make up pump set PS-1?\n\nFacts:\n[1] product: PS-1 | PS-1 has_parameter Flow rate; PS-1 has_parameter Head; PS-1 has_parameter Supply voltage; PS-1 complies_with EN 809; P-200 part_of PS-1; M-55 part_of PS-1; D7-075 part_of PS-1; PT-10 part_of PS-1; BRK-75 part_of PS-1 (pump_set_ps1_manual.pdf, page 1)\n[2] parameter: Flow rate = 10 m³/h | PS-1 has_parameter Flow rate (pump_set_ps1_manual.pdf, page 1)\n[3] parameter: Head = 40 m | PS-1 has_parameter Head (pump_set_ps1_manual.pdf, page 1)\n[4] parameter: Supply voltage = 400 V | PS-1 has_parameter Supply voltage (pump_set_ps1_manual.pdf, page 2)\n[5] standard: EN 809 | PS-1 complies_with EN 809 (pump_set_ps1_manual.pdf, page 3)\n[6] product: P-200 | P-200 part_of PS-1; SK-40B compatible_with P-200 (pump_set_ps1_manual.pdf, page 1)\n[7] product: M-55 | M-55 part_of PS-1 (pump_set_ps1_manual.pdf, page 1)\n[8] product: D7-075 | D7-075 part_of PS-1 (pump_set_ps1_manual.pdf, page 1)\n[9] product: PT-10 | PT-10 part_of PS-1 (pump_set_ps1_manual.pdf, page 1)\n[10] part: BRK-75 | BRK-75 part_of PS-1 (pump_set_ps1_manual.pdf, page 2)\n",
+  "response": {
+    "answer": "The components that make up pump set PS-1 are P-200, M-55, D7-075, PT-10, and BRK-75.",
+    "cited_fact_ids": [
+      1,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  }
+}

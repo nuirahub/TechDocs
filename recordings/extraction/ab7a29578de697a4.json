@@ -1,0 +1,146 @@
+{
+  "task": "extraction",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt": "You extract a knowledge graph from a technical document.\n\nReturn JSON that matches the schema. Rules:\n- Entity types: product, part, parameter, standard, organisation, other.\n- Relation types: compatible_with, part_of, has_parameter, requires, complies_with, replaces, other.\n- Copy `name` and `value` exactly as written in the document, so they can be located on the page.\n- For products and parts that have a model or part code, use the code as `name`\n  (e.g. \"P-200\", not \"Centrifugal pump P-200\").\n- For a parameter, `name` is its label (e.g. \"Max. flow rate\") and `value` is the value\n  with its unit (e.g. \"12 m3/h\"). Link it to its product with `has_parameter`.\n- Set `page` to the number from the [page N] marker where the entity appears.\n- Give each entity a short id (e1, e2, ...). Relations refer to these ids.\n- Extract only facts stated in the document. Do not add outside knowledge.\n\nDocument: motor_m75.pdf\n\n[page 1]\nBrightline Motors | Datasheet BM-TD-075\nThree-phase induction motor M-75\nElectrical data\nRated power 7.5 kW\nRated voltage 400 V\nRated current 14.2 A\nEfficiency class IE3\nMechanical data\nFrame size 132M\nProtection rating IP55\nTerminal box TB-2\nCompatibility and standards\nRotating machines IEC 60034-1\nApproved drive D7-110\nTypical application P-250\nPage 1 of 1 Fictional product data for demonstration.\n",
+  "response": {
+    "entities": [
+      {
+        "id": "e1",
+        "type": "organisation",
+        "name": "Brightline Motors",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e2",
+        "type": "product",
+        "name": "M-75",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e3",
+        "type": "parameter",
+        "name": "Rated power",
+        "value": "7.5 kW",
+        "page": 1
+      },
+      {
+        "id": "e4",
+        "type": "parameter",
+        "name": "Rated voltage",
+        "value": "400 V",
+        "page": 1
+      },
+      {
+        "id": "e5",
+        "type": "parameter",
+        "name": "Rated current",
+        "value": "14.2 A",
+        "page": 1
+      },
+      {
+        "id": "e6",
+        "type": "parameter",
+        "name": "Efficiency class",
+        "value": "IE3",
+        "page": 1
+      },
+      {
+        "id": "e7",
+        "type": "parameter",
+        "name": "Frame size",
+        "value": "132M",
+        "page": 1
+      },
+      {
+        "id": "e8",
+        "type": "parameter",
+        "name": "Protection rating",
+        "value": "IP55",
+        "page": 1
+      },
+      {
+        "id": "e9",
+        "type": "part",
+        "name": "TB-2",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e10",
+        "type": "standard",
+        "name": "IEC 60034-1",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e11",
+        "type": "product",
+        "name": "D7-110",
+        "value": null,
+        "page": 1
+      },
+      {
+        "id": "e12",
+        "type": "product",
+        "name": "P-250",
+        "value": null,
+        "page": 1
+      }
+    ],
+    "relations": [
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e3"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e4"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e5"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e6"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e7"
+      },
+      {
+        "source": "e2",
+        "type": "has_parameter",
+        "target": "e8"
+      },
+      {
+        "source": "e9",
+        "type": "part_of",
+        "target": "e2"
+      },
+      {
+        "source": "e2",
+        "type": "complies_with",
+        "target": "e10"
+      },
+      {
+        "source": "e2",
+        "type": "compatible_with",
+        "target": "e11"
+      },
+      {
+        "source": "e2",
+        "type": "compatible_with",
+        "target": "e12"
+      }
+    ]
+  }
+}

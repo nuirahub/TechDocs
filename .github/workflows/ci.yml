@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -e .[dev,ocr,mcp]
+
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Typecheck
+        run: mypy
+
+      - name: Test
+        run: pytest
+
+      - name: Evaluate the baseline on every sample (recorded LLM responses, no network)
+        if: hashFiles('recordings/**/*.json') != ''
+        run: python -m techdocs evaluate
+
+      - name: Score the recorded answers and their citations
+        if: hashFiles('recordings/**/*.json') != ''
+        run: python -m techdocs evaluate-qa
+
+      - name: Compare the prompt candidate with the baseline
+        if: hashFiles('recordings/**/*.json') != ''
+        run: |
+          python -m techdocs evaluate --candidate config/candidates/type_definitions.yaml
+          python -m techdocs evaluate-qa --config config/candidates/type_definitions.yaml
+
+      - name: Compare both on the held-out documents
+        if: hashFiles('recordings/**/*.json') != ''
+        run: |
+          python -m techdocs evaluate --ground-truth eval/ground_truth_heldout.jsonl \
+            --candidate config/candidates/type_definitions.yaml
+          for config in config/pipeline.yaml config/candidates/type_definitions.yaml; do
+            python -m techdocs evaluate-qa --config "$config" \
+              --ground-truth eval/ground_truth_heldout.jsonl --questions eval/qa_heldout.jsonl
+          done
+
+  web:
+    # The web demo: lint, unit and component tests, typecheck and production build.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Typecheck and build
+        run: npm run build
+
+  docker:
+    # Builds the demo image and checks it serves, read-only, with recorded answers.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: docker build -t techdocs .
+
+      - name: Smoke test
+        run: |
+          docker run -d --name demo -p 8000:8000 techdocs
+          for i in $(seq 1 30); do curl -sf localhost:8000/api/health && break; sleep 2; done
+          curl -sf localhost:8000/api/health | grep -q '"documents":10'
+          curl -sf localhost:8000/ | grep -q 'id="root"'
+          curl -sf localhost:8000/api/status | grep -q '"state":"ok"'  # no part down or missing
+          curl -sf -X POST localhost:8000/api/ask -H 'content-type: application/json' \
+            -d '{"question": "Which pump models are compatible with seal kit SK-40?"}' \
+            | grep -q '"source":"model"'
+          code=$(curl -s -o /dev/null -w '%{http_code}' -F file=@samples/pump_p200.pdf \
+            localhost:8000/api/documents)
+          test "$code" = 403  # uploads are refused
+
+      - name: Logs on failure
+        if: failure()
+        run: docker logs demo

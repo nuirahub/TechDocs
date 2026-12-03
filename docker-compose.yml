@@ -1,0 +1,14 @@
+# The read-only web demo on http://localhost:8000 (DEMO_PORT changes the host port).
+#   docker compose up -d --build
+services:
+  demo:
+    build:
+      context: .
+      args:
+        # The link back to the site listing the demos; VITE_HOME_URL= (empty) removes it.
+        VITE_HOME_URL: ${VITE_HOME_URL-https://planai.priv.pl/}
+    image: techdocs
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-8000}:8000"
+    restart: unless-stopped
+    mem_limit: 900m

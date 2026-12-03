@@ -1,0 +1,19 @@
+{
+  "task": "qa",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt": "Answer the question using only the facts below. Each fact starts with its id in brackets\nand lists its relations as `subject relation object`.\n- Follow relations across facts when the question needs more than one step.\n- In `cited_fact_ids`, include the fact of every entity or value your answer names.\n- If the facts do not answer the question, say so and cite nothing.\n\nQuestion: Which pump models are compatible with seal kit SK-40?\n\nFacts:\n[1] part: SK-40 | SK-40 part_of P-200; SK-40B replaces SK-40 (bulletin_sb017.pdf, page 1)\n[2] part: SK-40 | SK-40 compatible_with P-200; SK-40 compatible_with P-250 (pump_p200.pdf, page 2)\n[3] part: SK-40 | SK-40 compatible_with P-250 (pump_p250.pdf, page 2)\n[4] part: SK-40 | SK-40 part_of KP-SP-040; SK-40 has_parameter Shaft diameter; SK-40 compatible_with P-200; SK-40 compatible_with P-250; MS-40 part_of SK-40; OR-40 part_of SK-40 (seal_kit_sk40_scan.pdf, page 1)\n[5] product: P-200 | P-200 has_parameter Max. fluid temperature; SK-40 part_of P-200 (bulletin_sb017.pdf, page 1)\n[6] part: SK-40B | SK-40B replaces SK-40 (bulletin_sb017.pdf, page 1)\n[7] product: P-200 | P-200 has_parameter Max. flow rate; P-200 has_parameter Max. head; P-200 has_parameter Rated power; P-200 has_parameter Nominal speed; P-200 has_parameter Max. fluid temperature; P-200 complies_with ISO 9906; P-200 complies_with EN 809; P-200 requires M-55; P-200 replaces P-180; IM-7 part_of P-200; BR-12 part_of P-200; SK-40 compatible_with P-200 (pump_p200.pdf, page 1)\n[8] product: P-250 | SK-40 compatible_with P-250 (pump_p200.pdf, page 2)\n[9] product: P-250 | P-250 has_parameter Max. flow rate; P-250 has_parameter Max. head; P-250 has_parameter Rated power; P-250 has_parameter Nominal speed; P-250 complies_with ISO 9906; P-250 complies_with EN 809; P-250 requires M-75; IM-9 part_of P-250; BR-12 part_of P-250; SK-40 compatible_with P-250 (pump_p250.pdf, page 1)\n[10] part: KP-SP-040 | SK-40 part_of KP-SP-040 (seal_kit_sk40_scan.pdf, page 1)\n[11] parameter: Shaft diameter = 28 mm | SK-40 has_parameter Shaft diameter (seal_kit_sk40_scan.pdf, page 1)\n[12] product: P-200 | SK-40 compatible_with P-200 (seal_kit_sk40_scan.pdf, page 1)\n[13] product: P-250 | SK-40 compatible_with P-250 (seal_kit_sk40_scan.pdf, page 1)\n[14] part: MS-40 | MS-40 part_of SK-40 (seal_kit_sk40_scan.pdf, page 1)\n[15] part: OR-40 | OR-40 part_of SK-40 (seal_kit_sk40_scan.pdf, page 1)\n",
+  "response": {
+    "answer": "The pump models compatible with seal kit SK-40 are P-200 and P-250.",
+    "cited_fact_ids": [
+      2,
+      3,
+      4,
+      7,
+      8,
+      9,
+      12,
+      13
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+/* TechDocs — Technical Blueprint Design System */
+
+:root,
+[data-theme="light"] {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --glass: rgb(255 255 255 / 84%);
+  --text: #111926;
+  --muted: #556275;
+  --border: #dce3ed;
+  --border-strong: #c0ccd9;
+  --brand: #18437a;
+  --brand-soft: #e8f0fa;
+  --brand-text: #ffffff;
+  --accent: #d95d16;
+  --accent-soft: #fdf0e6;
+  --chip: #edf1f7;
+  --ok: #157a46;
+  --ok-soft: #e3f5eb;
+  --mock: #8f5c00;
+  --mock-soft: #fbf1d8;
+  --error: #c02820;
+  --bad-soft: #fdecea;
+  --canvas: #f9fbfe;
+  --grid-dot: #d3dde8;
+  --path: #b9750f;
+  --link: #8796a8;
+  --t-product: #1c6bb0;
+  --t-part: #d95d16;
+  --t-parameter: #1e8753;
+  --t-standard: #7749b8;
+  --t-organisation: #8f6d18;
+  --t-other: #717f90;
+  --radius: 14px;
+  --portal: #c9840a;
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 5%);
+  --shadow-md: 0 8px 24px rgb(15 23 42 / 8%), 0 1px 3px rgb(15 23 42 / 6%);
+  --shadow-lg: 0 20px 48px rgb(15 23 42 / 18%);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --portal: #e9a516;
+  --bg: #0b1017;
+  --surface: #121924;
+  --surface-2: #182230;
+  --glass: rgb(18 25 36 / 84%);
+  --text: #e8edf5;
+  --muted: #92a0b4;
+  --border: #233042;
+  --border-strong: #34455d;
+  --brand: #7db4f5;
+  --brand-soft: #16283e;
+  --brand-text: #0b121c;
+  --accent: #f69b4e;
+  --accent-soft: #372517;
+  --chip: #1c2635;
+  --ok: #5fd195;
+  --ok-soft: #153124;
+  --mock: #f0c264;
+  --mock-soft: #352c16;
+  --error: #ff847b;
+  --bad-soft: #2e1716;
+  --canvas: #090d14;
+  --grid-dot: #1c2636;
+  --path: #f0c264;
+  --link: #4b5a6e;
+  --t-product: #6baaf0;
+  --t-part: #f69b4e;
+  --t-parameter: #5fd195;
+  --t-standard: #b898f2;
+  --t-organisation: #dbbf67;
+  --t-other: #92a0b4;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 28%);
+  --shadow-md: 0 10px 28px rgb(0 0 0 / 40%);
+  --shadow-lg: 0 24px 56px rgb(0 0 0 / 56%);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--brand);
+}
+
+code,
+pre,
+.mono {
+  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+code {
+  font-size: 0.87em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 0.98rem;
+}
+
+h4 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 14px 0 8px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.84rem;
+}
+
+.error {
+  color: var(--error);
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin: 6px 0 10px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

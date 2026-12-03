@@ -1,0 +1,13 @@
+{
+  "task": "qa",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt": "Answer the question using only the facts below. Each fact starts with its id in brackets\nand lists its relations as `subject relation object`.\n- Follow relations across facts when the question needs more than one step.\n- In `cited_fact_ids`, include the fact of every entity or value your answer names.\n- If the facts do not answer the question, say so and cite nothing.\n\nQuestion: Which oil separator replaces OS-22?\n\nFacts:\n[1] part: OS-22 | OS-22 part_of C-30 (compressor_c30.pdf, page 1)\n[2] part: OS-22 | OS-22B replaces OS-22 (service_note_sn04.pdf, page 1)\n[3] product: C-30 | C-30 has_parameter Free air delivery; C-30 has_parameter Max. pressure; C-30 has_parameter Motor power; C-30 has_parameter Noise level; C-30 requires DR-12; C-30 complies_with ISO 1217; C-30 replaces C-28; AE-30 part_of C-30; OS-22 part_of C-30; IF-30 compatible_with C-30 (compressor_c30.pdf, page 1)\n[4] part: OS-22B | OS-22B replaces OS-22 (service_note_sn04.pdf, page 1)\n",
+  "response": {
+    "answer": "The oil separator that replaces OS-22 is OS-22B.",
+    "cited_fact_ids": [
+      2,
+      4
+    ]
+  }
+}

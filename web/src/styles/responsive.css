@@ -1,0 +1,242 @@
+/* Touch screens: vertical swipes over the inline map scroll the page; sideways ones pan the
+   map. Full screen keeps every gesture for the map. */
+@media (pointer: coarse) {
+  .map-frame:not(.is-fullscreen) .map-viewport {
+    touch-action: pan-y pinch-zoom;
+  }
+}
+
+@media (max-width: 960px) {
+  /* The map's search and filters sit above the canvas, not over its nodes. */
+  .map-frame:not(.is-fullscreen) .map-toolbar-left {
+    position: static;
+    max-width: none;
+    padding: 10px 10px 0;
+  }
+
+  .map-hint-badge {
+    display: block;
+    left: auto;
+    right: 12px;
+    bottom: auto;
+    top: 8px;
+    font-size: 0.7rem;
+  }
+
+  .map-frame.is-fullscreen .map-hint-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  /* A compact header: brand, status and theme in one row, the section links
+     scroll sideways in a second one. The GitHub link moves out (the footer links GitHub). */
+  .topbar-inner {
+    padding: 6px 14px;
+    gap: 4px 10px;
+  }
+
+  .portal-bar-inner {
+    padding: 6px 14px;
+  }
+
+  .topbar nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav a {
+    white-space: nowrap;
+    padding: 5px 9px;
+  }
+
+  .topbar-right > a.secondary {
+    display: none;
+  }
+
+  .hero-section,
+  .section {
+    scroll-margin-top: 92px;
+  }
+}
+
+@media (max-width: 960px) {
+  /* Full screen on a narrow screen: the map buttons (with Exit) go to the top, the filters
+     under them, zoom on the right edge, and the inspector becomes a bottom sheet over the
+     lower part of the map instead of covering all of it. */
+  .map-frame.is-fullscreen .map-toolbar-right {
+    top: 12px;
+    bottom: auto;
+  }
+
+  .map-frame.is-fullscreen .map-toolbar-left {
+    top: 58px;
+    max-width: calc(100% - 24px);
+  }
+
+  /* Zoom on the right edge, above the bottom sheet. */
+  .map-frame.is-fullscreen .map-zoom {
+    left: auto;
+    right: 12px;
+    bottom: auto;
+    top: 30%;
+    flex-direction: column;
+    z-index: 19;
+  }
+
+  .map-frame.is-fullscreen .inspector-drawer {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: 78px;
+    max-height: 46%;
+  }
+}
+
+/* Secondary details: on screens with a mouse they appear on hover or keyboard focus, so the
+   page first shows only the main points; on touch screens they are always shown. */
+
+.flow-more,
+.doc-more,
+.kpi-more {
+  display: grid;
+  gap: 4px;
+}
+
+.flow-more {
+  margin-top: auto;
+  padding-top: 6px;
+  justify-items: start;
+  font-size: 0.72rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.doc-more {
+  color: var(--muted);
+}
+
+.doc-more .link-button {
+  font-size: 0.84rem;
+}
+
+.kpi-more {
+  display: inline;
+  color: var(--muted);
+}
+
+/* On a phone, two narrow columns instead of ten tall cards. */
+@media (max-width: 640px) {
+  .doc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .doc-card {
+    padding: 8px;
+  }
+
+  .doc-open img {
+    height: 92px;
+  }
+
+  .doc-open .doc-title {
+    font-size: 0.86rem;
+  }
+
+  .doc-more-actions {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+.doc-more-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-card {
+    position: relative;
+  }
+
+  .hover-card:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .flow-more,
+  .doc-more,
+  .kpi-more {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.15s,
+      visibility 0.15s;
+  }
+
+  .hover-card:hover :is(.flow-more, .doc-more, .kpi-more),
+  .hover-card:focus-within :is(.flow-more, .doc-more, .kpi-more) {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* A step's implementation opens as a card under it, so the row does not grow. */
+  .flow-more {
+    position: absolute;
+    z-index: 5;
+    left: -1px;
+    right: -1px;
+    top: calc(100% - 6px);
+    padding: 8px 12px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-top: 0;
+    border-radius: 0 0 11px 11px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .flow-node:hover,
+  .flow-node:focus-within {
+    z-index: 6;
+    border-color: var(--border-strong);
+  }
+
+  /* A document's details cover the lower part of its first page. */
+  .doc-more {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 12px;
+    height: 124px;
+    align-content: end;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--surface) 55%, transparent), var(--surface) 45%);
+    pointer-events: none;
+  }
+
+  .doc-more .link-button {
+    pointer-events: auto;
+  }
+
+  @media (max-width: 640px) {
+    .doc-more {
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      height: 92px;
+      padding: 6px 8px;
+    }
+  }
+}
