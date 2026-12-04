@@ -19,6 +19,7 @@ from pydantic import BaseModel
 from techdocs import __version__
 from techdocs.config import Settings
 from techdocs.graph.store import GraphStore
+from techdocs.ingest.ocr import ocr_backend
 from techdocs.pipeline import stage_table
 from techdocs.qa.answer import Answerer, recorded_questions
 from techdocs.stages import Mode
@@ -151,9 +152,13 @@ class StatusReport:
         return "replay", f"saved results from {saved[:16].replace('T', ' ')} UTC"
 
     def _ocr(self) -> tuple[State, str]:
-        installed = all(importlib.util.find_spec(m) for m in ("rapidocr", "openvino"))
+        ocr_spec = self.settings.ingest.get("ocr")
+        configured = str(ocr_spec.option("backend", "openvino")) if ocr_spec else "openvino"
+        backend = ocr_backend(configured)
+        installed = all(importlib.util.find_spec(m) for m in ("rapidocr", backend))
         if installed:
-            return "live", "RapidOCR on OpenVINO (CPU), for scanned pages"
+            label = "ONNX Runtime" if backend == "onnxruntime" else "OpenVINO"
+            return "live", f"RapidOCR on {label} (CPU), for scanned pages"
         if self.read_only:
             return "off", "not installed; not needed while uploads are off"
         return "warn", "not installed: scanned pages cannot be read (pip install -e .[ocr])"

@@ -83,3 +83,21 @@ def test_a_window_counts_only_above_the_thresholds():
 
 def test_normalize_unifies_dashes_and_case():
     assert normalize("  SK–40. ") == "sk-40"
+
+
+def test_ocr_backend_env_override_and_validation(monkeypatch):
+    import pytest
+
+    from techdocs.errors import ConfigError
+    from techdocs.ingest.ocr import ocr_backend
+
+    monkeypatch.delenv("TECHDOCS_OCR_BACKEND", raising=False)
+    assert ocr_backend() == "openvino"
+    assert ocr_backend("onnxruntime") == "onnxruntime"
+
+    monkeypatch.setenv("TECHDOCS_OCR_BACKEND", "ONNXRUNTIME")
+    assert ocr_backend("openvino") == "onnxruntime"
+
+    monkeypatch.setenv("TECHDOCS_OCR_BACKEND", "unknown")
+    with pytest.raises(ConfigError):
+        ocr_backend()
